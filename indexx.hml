@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Eman Abdurrahman — Portfolio</title>
+  <meta name="description" content="Personal portfolio of Your Name — Designer & Developer" />
+  <link rel="icon" href="data:;base64,iVBORw0KGgo=" />
+  <style>
+    /* ---------- Root / Theme ---------- */
+    :root{
+      --bg:#0f1724;    /* dark navy */
+      --card:#0b1220;
+      --muted:#94a3b8;
+      --accent:#7c3aed; /* violet */
+      --glass: rgba(255,255,255,0.04);
+      --radius:14px;
+      --max-width:1100px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+      --ui: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:var(--ui);
+      background:linear-gradient(180deg,var(--bg) 0%, #071023 100%);
+      color:#eef2ff;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.5;
+      padding:32px 16px;
+      display:flex;
+      justify-content:center;
+    }
+
+    /* ---------- Container ---------- */
+    .wrap{
+      width:100%;
+      max-width:var(--max-width);
+    }
+    header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      margin-bottom:28px;
+    }
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{
+      width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#06b6d4);
+      display:grid;place-items:center;font-weight:700;font-family:var(--mono);font-size:18px;color:white;box-shadow:0 6px 18px rgba(0,0,0,0.45)
+    }
+    nav a{color:var(--muted);text-decoration:none;margin-left:18px;font-weight:600}
+    nav a:hover{color:var(--accent)}
+
+    /* ---------- Hero ---------- */
+    .hero{
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+      border-radius:var(--radius);
+      padding:28px;
+      display:flex;gap:28px;align-items:center;box-shadow:0 8px 30px rgba(2,6,23,0.6);
+    }
+    .intro{flex:1}
+    .intro h1{margin:0;font-size:32px;letter-spacing:-0.02em}
+    .intro p{color:var(--muted);margin-top:8px}
+    .cta{margin-top:16px;display:flex;gap:12px}
+    .btn{background:var(--accent);padding:10px 14px;border-radius:10px;font-weight:700;color:white;text-decoration:none}
+    .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)}
+
+    .avatar{
+      width:140px;height:140px;border-radius:16px;background:linear-gradient(180deg,#122040,#0a1730);display:grid;place-items:center;font-size:28px;color:#cfe8ff;font-weight:700;flex-shrink:0
+    }
+
+    /* ---------- Sections ---------- */
+    section{margin-top:26px}
+    .card{
+      background:var(--card);padding:18px;border-radius:12px;backdrop-filter:blur(6px);
+      box-shadow:0 8px 30px rgba(2,6,23,0.6);
+    }
+
+    /* Projects grid */
+    .projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+    .project{padding:12px;border-radius:10px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border:1px solid var(--glass)}
+    .project h3{margin:6px 0 4px}
+    .project p{margin:0;color:var(--muted);font-size:14px}
+    .meta{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap}
+    .tag{font-size:12px;padding:6px 8px;border-radius:999px;background:rgba(255,255,255,0.02);color:var(--muted)}
+
+    /* Skills */
+    .skills{display:flex;flex-wrap:wrap;gap:10px}
+    .skill{padding:8px 12px;border-radius:12px;background:linear-gradient(90deg, rgba(255,255,255,0.02), transparent);font-weight:600;color:var(--muted)}
+
+    /* Contact form */
+    .row{display:flex;gap:12px}
+    .row .col{flex:1}
+    label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+    input[type=text], input[type=email], textarea{
+      width:100%;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit
+    }
+    textarea{min-height:110px}
+    .muted{color:var(--muted);font-size:13px}
+
+    /* Footer */
+    footer{margin-top:22px;color:var(--muted);font-size:13px;text-align:center}
+
+    /* Responsive tweaks */
+    @media (max-width:720px){
+      header{flex-direction:column;align-items:flex-start}
+      .hero{flex-direction:column;align-items:flex-start}
+      .avatar{width:100%;height:120px}
+    }
+
+    /* Small utilities */
+    .right{margin-left:auto}
+    a.download{font-size:13px;color:var(--muted);text-decoration:none}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo">YA</div>
+        <div>
+          <div style="font-weight:800">Your Name</div>
+          <div class="muted" style="font-size:13px">Designer • Developer • Problem solver</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+        <a class="download" href="#resume">Resume</a>
+      </nav>
+    </header>
+
+    <main>
+      <!-- HERO -->
+      <section class="hero card">
+        <div class="intro">
+          <h1>Hi — I'm <span style="color:var(--accent)">Your Name</span></h1>
+          <p>I build delightful digital experiences. I specialize in front-end development, UI/UX, and simple, scalable design systems. I’m open to freelance work and full-time opportunities.</p>
+          <div class="cta">
+            <a class="btn" href="#projects">View my work</a>
+            <a class="btn ghost" href="mailto:youremail@example.com">Contact me</a>
+          </div>
+        </div>
+        <div class="avatar">Y</div>
+      </section>
+
+      <!-- ABOUT -->
+      <section class="card">
+        <h2>About</h2>
+        <p class="muted">Short bio — keep it 2–4 sentences. Where you're based, what you love building, and a quick stand-out achievement or focus.</p>
+        <div style="display:flex;gap:12px;margin-top:12px;flex-wrap:wrap">
+          <div style="min-width:120px">
+            <strong>Location</strong>
+            <div class="muted">Addis Ababa, Ethiopia</div>
+          </div>
+          <div style="min-width:120px">
+            <strong>Availability</strong>
+            <div class="muted">Open for work</div>
+          </div>
+          <div style="min-width:120px">
+            <strong>Experience</strong>
+            <div class="muted">3+ years</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROJECTS -->
+      <section id="projects">
+        <h2 style="margin-bottom:12px">Selected Projects</h2>
+        <div class="projects">
+          <article class="project card">
+            <img src="https://via.placeholder.com/800x450.png?text=Project+1" alt="Project 1" style="width:100%;border-radius:8px;display:block;height:140px;object-fit:cover;margin-bottom:10px">
+            <h3>Project One</h3>
+            <p>A short summary describing the project, your role, and the outcome or impact (metrics if possible).</p>
+            <div class="meta">
+              <div class="tag">UI Design</div>
+              <div class="tag">React</div>
+              <div class="tag">Figma</div>
+            </div>
+          </article>
+
+          <article class="project card">
+            <img src="https://via.placeholder.com/800x450.png?text=Project+2" alt="Project 2" style="width:100%;border-radius:8px;display:block;height:140px;object-fit:cover;margin-bottom:10px">
+            <h3>Project Two</h3>
+            <p>Short overview. Replace images and text with your real work. Use case studies for big projects.</p>
+            <div class="meta">
+              <div class="tag">Branding</div>
+              <div class="tag">Webflow</div>
+            </div>
+          </article>
+
+          <article class="project card">
+            <img src="https://via.placeholder.com/800x450.png?text=Project+3" alt="Project 3" style="width:100%;border-radius:8px;display:block;height:140px;object-fit:cover;margin-bottom:10px">
+            <h3>Project Three</h3>
+            <p>Replace this with a small gallery or link to a live demo or GitHub repo.</p>
+            <div class="meta">
+              <div class="tag">E‑commerce</div>
+              <div class="tag">Performance</div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- SKILLS -->
+      <section id="skills" style="margin-top:18px">
+        <div class="card">
+          <h2>Skills</h2>
+          <p class="muted">Core tools, languages, platforms you use every day.</p>
+          <div class="skills" style="margin-top:12px">
+            <div class="skill">HTML</div>
+            <div class="skill">CSS</div>
+            <div class="skill">JavaScript</div>
+            <div class="skill">React</div>
+            <div class="skill">Figma</div>
+            <div class="skill">Git</div>
+            <div class="skill">Accessibility</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section id="contact" style="margin-top:18px">
+        <div class="card">
+          <h2>Contact</h2>
+          <p class="muted">Want to work together? Send a message or email me directly.</p>
+          <form onsubmit="return false;" style="margin-top:12px">
+            <div class="row">
+              <div class="col">
+                <label for="name">Name</label>
+                <input id="name" type="text" placeholder="Your name" />
+              </div>
+              <div class="col">
+                <label for="email">Email</label>
+                <input id="email" type="email" placeholder="you@example.com" />
+              </div>
+            </div>
+            <div style="margin-top:12px">
+              <label for="message">Message</label>
+              <textarea id="message" placeholder="Short message..."></textarea>
+            </div>
+            <div style="margin-top:12px;display:flex;gap:10px;align-items:center">
+              <a class="btn" href="mailto:youremail@example.com?subject=Work%20inquiry">Email me</a>
+              <button class="btn ghost" onclick="clearForm()" type="button">Clear</button>
+              <div class="right muted">Or download my <a class="download" id="resume" href="#" onclick="downloadResume()">resume (PDF)</a></div>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <footer>
+        © <span id="year"></span> Your Name — Built with ❤️
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    // Small helper scripts — change or remove as you like
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    function clearForm(){
+      document.getElementById('name').value='';
+      document.getElementById('email').value='';
+      document.getElementById('message').value='';
+    }
+
+    function downloadResume(){
+      // Replace the href with your resume file path when you upload to the web.
+      const link = document.getElementById('resume');
+      link.setAttribute('href','/resume.pdf');
+      link.setAttribute('download','YourName-Resume.pdf');
+    }
+
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click',e=>{
+        const target = a.getAttribute('href');
+        if(target.length>1){
+          e.preventDefault();
+          document.querySelector(target).scrollIntoView({behavior:'smooth'});
+        }
+      })
+    })
+  </script>
+</body>
+</html>
+
